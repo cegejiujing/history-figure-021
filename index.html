@@ -1224,7 +1224,7 @@ button:focus-visible,
       <footer class="colophon cover-colophon">
         <div class="cg-rule-double" aria-hidden="true"></div>
         <div class="colophon-line">
-          <span class="colophon-brand">测个究竟 · 021</span>
+          <span class="colophon-brand">测个究竟</span>
         </div>
       </footer>
     </section>
@@ -1271,7 +1271,7 @@ button:focus-visible,
       <div class="colophon result-colophon">
         <div class="cg-rule-double" aria-hidden="true"></div>
         <div class="colophon-line">
-          <span class="colophon-brand">测个究竟 · 021</span>
+          <span class="colophon-brand">测个究竟</span>
         </div>
       </div>
     </section>
@@ -2348,7 +2348,7 @@ function displayResult(outcome, data, assets, illustration, shareIllustration, m
   report.append(toggle, reading, download.section);
   mount.append(report);
 
-  let unlocked = new URLSearchParams(location.search).get("unlock") === "1";
+  let unlocked = false;
   function changeView() {
     toggle.textContent = unlocked ? "收起完整报告" : "查看完整报告";
     toggle.setAttribute("aria-expanded", String(unlocked));
@@ -2503,7 +2503,7 @@ function playReveal(person, illustration, onFinish) {
     seal: "启",
     skipLabel: "跳过揭晓",
     className: "rite-021",
-    faceA: '<div class="rite-021-label" aria-hidden="true">测个究竟<small>二十一</small></div>',
+    faceA: '<div class="rite-021-label" aria-hidden="true">测个究竟</div>',
     faceB: "",
     onOpen() {
       if (finished) return;
@@ -2648,12 +2648,6 @@ const coverArt = byId("cover-art");
 coverArt.onerror = () => { coverArt.hidden = true; };
 if (coverArt.complete && !coverArt.naturalWidth) coverArt.hidden = true;
 byId("start").disabled = false;
-const preset = new URLSearchParams(location.search).get("answers")?.replace(/\s+/g, "").toUpperCase();
-if (preset?.length === questions.length && /^[A-D]+$/.test(preset)) {
-  answers = Object.fromEntries(questions.map(({ questionId }, index) =>
-    [questionId, `${questionId}_${preset[index]}`]));
-  submitAnswers(false);
-}
 
   </script>
 
